@@ -1,0 +1,155 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --gold: #ffc107;
+    --bg: #0f0f17;
+    --card: #1a1a2e;
+    --display: #0f0f1a;
+    --key: #2a2a40;
+    --key-hover: #35354f;
+    --op: #3d3220;
+    --danger: #3d1f2b;
+    --danger-text: #ff5252;
+    --text: #e8e8f0;
+    --muted: #8a8aa0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    padding: 40px 20px 30px;
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+/* الآلة الحاسبة */
+.calculator {
+    direction: ltr;
+    width: 340px;
+    max-width: 100%;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.calc-title {
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.display {
+    position: relative;
+    background: var(--display);
+    border: 1px solid rgba(255, 193, 7, 0.2);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    text-align: right;
+    min-height: 85px;
+    overflow: hidden;
+}
+
+.previous-display {
+    min-height: 20px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.current-display {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.key {
+    padding: 16px 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--key);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+}
+
+.key:hover { background: var(--key-hover); }
+.key:active { transform: scale(0.94); }
+
+.key.op { background: var(--op); color: var(--gold); }
+.key.op:hover { background: #4d4028; }
+
+/* زر العملية المختارة حالياً (الصنف active من JavaScript) */
+.key.op.active {
+    background: var(--gold);
+    color: #1a1a1a;
+}
+
+.key.danger { background: var(--danger); color: var(--danger-text); }
+.key.danger:hover { background: #4d2635; }
+
+.key.equals {
+    grid-column: span 3;
+    background: var(--gold);
+    color: #1a1a1a;
+}
+.key.equals:hover { background: #ffd54f; }
+
+.key.zero { grid-column: span 2; }
+
+/* اختصارات لوحة المفاتيح */
+.shortcuts {
+    width: 150%;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 2;
+    color: var(--muted);
+}
+
+.shortcuts h2 {
+    font-size: 1rem;
+    color: var(--gold);
+}
+
+kbd {
+    padding: 2px 8px;
+    background: var(--key);
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--text);
+}

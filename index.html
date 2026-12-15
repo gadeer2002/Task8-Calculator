@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آلة حاسبة تفاعلية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main>
+        <div class="calculator">
+            <div class="calc-title">آلة حاسبة</div>
+
+            <div class="display">
+                <div class="previous-display" id="previousDisplay"></div>
+                <div class="current-display" id="currentDisplay">0</div>
+            </div>
+
+            <div class="keys">
+                <button class="key" data-paren="(">(</button>
+                <button class="key" data-paren=")">)</button>
+                <button class="key danger" id="clearBtn">C</button>
+                <button class="key danger" id="backspaceBtn" aria-label="حذف">⌫</button>
+
+                <button class="key" data-number="7">7</button>
+                <button class="key" data-number="8">8</button>
+                <button class="key" data-number="9">9</button>
+                <button class="key op" data-operator="/">÷</button>
+
+                <button class="key" data-number="4">4</button>
+                <button class="key" data-number="5">5</button>
+                <button class="key" data-number="6">6</button>
+                <button class="key op" data-operator="*">×</button>
+
+                <button class="key" data-number="1">1</button>
+                <button class="key" data-number="2">2</button>
+                <button class="key" data-number="3">3</button>
+                <button class="key op" data-operator="-">−</button>
+
+                <button class="key zero" data-number="0">0</button>
+                <button class="key" data-number=".">.</button>
+                <button class="key op" data-operator="+">+</button>
+
+                <button class="key op" data-operator="%">%</button>
+                <button class="key equals" id="equalsBtn">=</button>
+            </div>
+        </div>
+
+        <section class="shortcuts">
+            <h2>اختصارات لوحة المفاتيح</h2>
+            <p>
+                استخدم <kbd>0-9</kbd> لإدخال الأرقام، و <kbd>+ - * / %</kbd> للعمليات الحسابية،
+                و <kbd>Enter</kbd> أو <kbd>=</kbd> لحساب النتيجة،
+                و <kbd>Escape</kbd> للمسح، و <kbd>Backspace</kbd> لحذف آخر رقم.
+            </p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
